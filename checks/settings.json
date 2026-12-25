@@ -1,0 +1,10 @@
+{
+  "own_usual_limits": {
+    "WEIGHT": 20,
+    "SYSBP": 48,
+    "DIABP": 30,
+    "PULSE": 34,
+    "TEMP": 1.5
+  },
+  "weight_jump_limit": 6
+}
