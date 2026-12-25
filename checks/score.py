@@ -2,7 +2,7 @@
 from collections import defaultdict
 
 from checks.plant import plant
-from checks.rules import ALL_CHECKS, FORM_CHECKS, run_checks
+from checks.rules import ALL_CHECKS, STANDARD_CHECKS, run_checks
 
 # every other hospital on the list. i tuned on the first group and left the second alone until the end.
 PRACTICE_SITES = ["701", "703", "705", "707", "709", "711", "714", "716", "718"]
@@ -25,19 +25,21 @@ def score_once(trial, seed, checks, before):
 
 
 def score(trial, seeds):
-    """catch rate for each kind of mistake, for my checks and for a basic form."""
+    """catch rate for each kind of mistake, for my checks and for a standard set."""
     result = {}
-    for label, checks in [("mine", ALL_CHECKS), ("form", FORM_CHECKS)]:
+    for label, checks in [("mine", ALL_CHECKS), ("standard", STANDARD_CHECKS)]:
         before = {address_of(q) for q in run_checks(trial, checks)}
-        kinds, wasted = defaultdict(list), []
+        kinds, wasted, rounds = defaultdict(list), [], []
         for seed in seeds:
             caught, extra = score_once(trial, seed, checks, before)
             wasted.append(extra)
+            rounds.append(sum(hit for _, hit in caught))
             for kind, hit in caught:
                 kinds[kind].append(hit)
         result[label] = {
             "caught": sum(map(sum, kinds.values())), "planted": sum(map(len, kinds.values())),
             "kinds": {k: [sum(v), len(v)] for k, v in kinds.items()},
+            "lowest_round": min(rounds), "highest_round": max(rounds),
             "queries_on_untouched_records": sum(wasted),
         }
     return result

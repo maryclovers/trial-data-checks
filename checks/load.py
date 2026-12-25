@@ -27,7 +27,7 @@ def load_trial(folder="data"):
     # a query is useless if nobody can find the record it is about.
     for name, number in [("ae", "AESEQ"), ("vs", "VSSEQ"), ("ex", "EXSEQ"), ("sv", "VISITNUM")]:
         table = trial[name]
-        table["address"] = name.upper() + ":" + table["USUBJID"] + ":" + table[number].map("{:g}".format)
+        table["address"] = name.upper() + ":" + table["USUBJID"] + ":" + table[number].map("{:g}".format, na_action="ignore").fillna("no number")
     return trial
 
 
