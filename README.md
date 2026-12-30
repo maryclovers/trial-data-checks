@@ -84,4 +84,4 @@ python -m pytest
 
 The data is the [CDISC](https://www.cdisc.org) pilot study, a public example dataset from a trial of a xanomeline skin patch for Alzheimer's disease. I download one fixed version from the copy hosted by [PHUSE](https://github.com/phuse-org/phuse-scripts) under the MIT licence. It is not stored in this repository, and the versions with hidden mistakes only exist in memory while the test runs.
 
-Built by Clovers Akitoye with AI-assisted development.
+Built by Clovers Akitoye.
