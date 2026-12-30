@@ -1,4 +1,4 @@
-# Clinical trial data checks
+# Trial Data Error Finder
 
 Checks that read clinical trial records the way a data coordinator does, and write the question to send back to the hospital.
 
